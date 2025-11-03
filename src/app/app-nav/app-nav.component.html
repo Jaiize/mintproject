@@ -1,0 +1,49 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === false">
+    <mat-toolbar>Menu</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="rooms">Rooms</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="register">Register</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="rooms/add">Add Rooms</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="login">Login</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="booking">Bookings</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="comment">Comments</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="carousel">Carousel</a>
+      <mat-divider></mat-divider>
+      <a mat-list-item routerLink="visual">Visual</a>
+      <mat-divider></mat-divider>
+      <a mat-icon-button>
+        <button mat-raised-button color="primary" matBadge="{{message}}" matBadgePosition="before" matBadgeColor="accent" (click)="action()">Action</button>
+      </a>
+
+      
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      @if (isHandset$ | async) {
+        <button
+          type="button"
+          aria-label="Toggle sidenav"
+          mat-icon-button
+          (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+      }
+      <span>My_app</span>
+    </mat-toolbar>
+    <router-outlet></router-outlet>
+    <div class="btn-container" [ngClass]="{'display': displayTop}">
+      <button #topper title="Top page" class="buttin" (click)="scroller()">Top</button>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

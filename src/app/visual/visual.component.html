@@ -1,0 +1,310 @@
+
+<nav class="navbar">
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">News</a></li>
+        <li class="dropdown"><a>Dropdown</a>
+            <ul>
+                <li><a href="#">Link 1</a></li>
+                <!-- <hr> -->
+                <li><a href="#">Link 2</a></li>
+                <!-- <hr> -->
+                <li class="dropdown"><a>Extend</a>
+                    <ul>
+                        <li><a href="#">More 1</a></li>
+                        <!-- <hr> -->
+                        <li><a href="#">More 2</a></li>
+                        <!-- <hr> -->
+                        <li><a href="#">More 3</a></li>
+                        <!-- <hr> -->
+                        <li><a href="#">More 4</a></li>
+                        <!-- <hr> -->
+                        <li><a href="#">More 5</a></li>
+                    </ul>
+                </li>
+                <!-- <hr> -->
+                <li><a href="#">Link 3</a></li>
+                <!-- <hr> -->
+                <li><a href="#">Link 4</a></li>
+            </ul>
+        </li>
+        <li class="advanced"><a>Advanced</a>
+            <ul>
+                <div class="adDiv">
+                    Lorem ipsum, first sit amet consectetur adipisicing elit. Repellendus deleniti fuga, 
+                        voluptate alias eligendi vel? Nam ipsam doloribus esse libero assumenda ducimus praesentium asperiores blanditiis, 
+                </div>
+                <div class="adDiv">
+                    Lorem ipsum, second sit amet consectetur adipisicing elit. Repellendus deleniti fuga, 
+                        voluptate alias eligendi vel? Nam ipsam doloribus esse libero assumenda ducimus praesentium asperiores blanditiis, 
+                </div>
+                <div class="adDiv">
+                    Lorem ipsum, third sit amet consectetur adipisicing elit. Repellendus deleniti fuga, 
+                        voluptate alias eligendi vel? Nam ipsam doloribus esse libero assumenda ducimus praesentium asperiores blanditiis, 
+                </div>
+                <div>
+                    <img [src]="image" alt="Duffle image">
+                </div>
+            </ul>
+        </li>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
+
+<!-- SayHello,Say,45,54 -->
+<!-- Testing -->
+
+<!-- <section>
+    <mat-form-field>
+        <mat-label>Basic select</mat-label>
+        <select title="hello" matNativeControl required>
+            <option value=""></option>
+            <option value="1">option 1</option>
+            <option value="2">option 2</option>
+            <option value="3">option 3</option>
+            <option value="4">option 4</option>
+            <option value="5">option 5</option>
+        </select>
+    </mat-form-field>
+</section> -->
+
+
+<div class="klass" (click)="duffelBag()">
+    Click Me
+    <!-- <img class="seen" [ngClass]="showContent ? 'show' : 'null'" [src]="image" alt="testing"> -->
+    <!-- <img class="seen" [ngClass]="{'show': showContent}" [src]="image" alt="testing"> -->
+    <!-- <img class="seen" [ngClass]="['class1', 'class2', showContent ? 'show' : 'null']" [src]="image" alt="testing"> -->
+    <img class="seen" [class.show]="showContent" [src]="image" alt="testing">
+</div>
+<div class="xScroll">
+    <div class="longer" #honDrag>
+        <div id="div1">1 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor libero pariatur commodi expedita accusamus, eius rerum odio placeat aliquam deleniti nulla corrupti quia quaerat facere quae explicabo quas architecto eos.</div>
+        <div id="div2">2 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor libero pariatur commodi expedita accusamus, eius rerum odio placeat aliquam deleniti nulla corrupti quia quaerat facere quae explicabo quas architecto eos.</div>
+        <div id="div3">3 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor libero pariatur commodi expedita accusamus, eius rerum odio placeat aliquam deleniti nulla corrupti quia quaerat facere quae explicabo quas architecto eos.</div>
+    </div>
+</div>
+
+<section>
+    <mat-form-field class="mat_sel_top">
+        <mat-label>Pick one</mat-label>
+        <mat-select>
+            <mat-option value="1">One</mat-option>
+            <mat-option value="2">Two</mat-option>
+            <mat-option value="3">Three</mat-option>
+            <mat-option value="4">Four</mat-option>
+        </mat-select>
+    </mat-form-field>
+</section>
+
+<section>
+    <mat-form-field class="mat_sel">
+        <mat-label>Type Number</mat-label>
+        <input title="Number" matInput type="text" [formControl]="myControl" [matAutocomplete]="auto">
+        <!-- <mat-autocomplete #auto> -->
+        <mat-autocomplete #auto="matAutocomplete">
+            @for(option of filteredOptions | async; track option){
+                <mat-option value="{{option}}">{{option}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+</section>
+
+<section class="made_mat">
+    <input type="text" title="fname" name="fname">
+    <label class="label" for="fname"><div class="text">First name</div></label>
+</section>
+
+<section>
+    <mat-checkbox [checked]="hidesingle()" (change)="togglesingle()">Hide single</mat-checkbox>
+    <mat-checkbox [checked]="hidemulti()" (change)="togglemulti()">Hide multiple</mat-checkbox>
+</section>
+
+<div class="mat_btn_toggle">
+    <div>
+        <h3>Single Selection</h3>
+        <!-- <mat-button-toggle-group name="Favorite Color" aria-label="Single Colors" [hidden]="hidesingle()"> -->
+        <mat-button-toggle-group name="Favorite Color" aria-label="Single select" [disabled]="hidesingle()">
+            <mat-button-toggle value="red">Red</mat-button-toggle>
+            <mat-button-toggle value="blue">Blue</mat-button-toggle>
+            <mat-button-toggle value="yellow">Yellow</mat-button-toggle>
+            <mat-button-toggle value="black">Black</mat-button-toggle>
+        </mat-button-toggle-group>
+    </div>
+        
+    <div>
+        <h3>Multiple Selection</h3>
+        <mat-button-toggle-group name="Favorite Colors" aria-label="Multi-select" [disabled]="hidemulti()" multiple>
+            <mat-button-toggle value="red">Red</mat-button-toggle>
+            <mat-button-toggle value="blue">Blue</mat-button-toggle>
+            <mat-button-toggle value="yellow">Yellow</mat-button-toggle>
+            <mat-button-toggle value="black">Black</mat-button-toggle>
+        </mat-button-toggle-group>
+    </div>
+</div>
+        
+
+<div>
+    <mat-slide-toggle aria-label="First slide" color="primary">Slide me</mat-slide-toggle><br>
+    <mat-slide-toggle labelPosition="before" aria-label="Second slide">Switch</mat-slide-toggle>
+</div>
+
+<div>
+    <mat-slider min="0" max="100000" step="1000" showTickMarks discrete [displayWith]="sliderFunc">
+        <input title="slider" matSliderThumb value="20000">
+    </mat-slider>
+</div>
+
+<div>
+    <mat-slider discrete>
+        <input title="slider start" matSliderStartThumb>
+        <input title="slider end" matSliderEndThumb>
+    </mat-slider>
+</div>
+
+<div>
+    <mat-form-field class="mat_sel">
+        <mat-label>What's your name</mat-label>
+        <input title="Name input" matInput [(ngModel)]="My_name"/>
+        <!-- Not tested yet -->
+        <!-- <input title="Name input" matInput [ngModel]="My_name"/> -->
+    </mat-form-field>
+    <div>
+        <button mat-raised-button color="primary" (click)="openDialog()" class="mat_sel">Pick one</button>
+    </div>
+    <div class="animalPick">
+        @if(animal()){
+            <h4>
+                You Chose: <em>{{animal()}}</em>
+            </h4>
+        }
+    </div>
+</div>
+
+<div class="grade">
+    <button type="button">Gradient Button</button>
+</div>
+
+<div class="mainman">
+    <div class="first">First</div>
+    <div class="second">
+        <h4>Second</h4>
+    </div>
+</div>
+
+<div>
+    <mat-checkbox [checked]="tasks().completed" [indeterminate]="partiallyComplete()" (change)="update($event.checked)">{{tasks().name}}</mat-checkbox>
+    <ul>
+        @for(subtask of tasks().subtasks; track subtask; let i = $index){
+            <li>
+                <mat-checkbox [checked]="subtask.completed" (change)="update($event.checked, i)">{{subtask.name}}</mat-checkbox>
+            </li>
+        }
+    </ul>
+</div>
+
+
+<div class="dragOver" askDrop>
+    Drag here!
+</div>
+
+<div class="dragImage">
+    <!-- <img [src]="image" [style.top.px]="y" [style.left.px]="x" alt="draggable image" appVisual (mousedown)="handleMouseDown($event)"> -->
+    <img [src]="image" id="Draggable-Element" alt="draggable image" draggable="true" askStart>
+</div>
+
+<div #optList class="purpose">
+    Click to see options
+    <div [ngClass]="{'optshow': showOpt}">
+        <ul>
+            <li>Option 1</li>
+            <li>Option 2</li>
+            <li>Option 3</li>
+            <li>Option 4</li>
+        </ul>
+    </div>
+</div>
+
+
+<div class="forpics">
+    <h3>Mercedes-Benz G63 AMG</h3>
+    <div class="meet"></div>
+    <img [src]="imagePath" alt="G63" >
+    <div class="title">Mercedes-Benz G63 AMG</div>
+</div>
+
+<div class="card">
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <div mat-card-avatar class="cover"></div>
+            <mat-card-title>Klaus</mat-card-title>
+            <mat-card-subtitle>German Shepherd</mat-card-subtitle>
+        </mat-card-header>
+        <!-- <img mat-card-image [src]="#"> -->
+        <mat-divider></mat-divider>
+        <mat-card-content>Hello Klaus...</mat-card-content>
+        <mat-card-actions>
+            <button mat-button>Dislike</button>
+            <button mat-raised-button color="primary">Like</button>
+        </mat-card-actions>
+        <mat-card-footer>
+            <mat-chip-set>
+                <mat-chip>Great</mat-chip>
+                <mat-chip>Charming</mat-chip>
+                <mat-chip>Adorable</mat-chip>
+            </mat-chip-set>
+        </mat-card-footer>
+    </mat-card>
+</div>
+
+<div class="container">
+    <div>
+        <h2>Dynamic Tabs!</h2>
+        <p>To make the tabs toggeable, add the data-toggle="tab" attribute to each link. Then add a .tab-pane class
+            with a unique iD for every tab and wrap then inside a div element with a class="tab-content".
+        </p>
+    </div>
+
+    <div>
+        <ul>
+            @for(tab of tabs; track tab; let i = $index){
+                <li tabindex="0" id="{{i}}" askDynamicTabs>{{tab}}</li>
+            }
+        </ul>
+    </div>
+
+    <div [ngSwitch]="activeTab">
+        <div *ngSwitchCase="'0'">
+            <h3>Home</h3>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Porro temporibus tempora recusandae laboriosam saepe?.</p>
+        </div>
+
+        <div *ngSwitchCase="'1'">
+            <h3>Menu 1</h3>
+            <p>Cum tempore deserunt in, voluptatibus eligendi delectus. Quam, ut pariatur nemo dolores animi fugiat alias sint aliquam possimus? Atque delectus cumque porro.</p>
+        </div>
+
+        <div *ngSwitchCase="'2'">
+            <h3>Menu 2</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur reiciendis repellendus quam!.</p>
+        </div>
+
+        <div *ngSwitchCase="'3'">
+            <h3>Menu 3</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur reiciendis repellendus quam!.</p>
+        </div>
+
+        <div *ngSwitchCase="'4'">
+            <h3>Menu 4</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur reiciendis repellendus quam!.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="picker">
+    <button mat-raised-button [routerLink]="['/login']">Login</button>
+    <button mat-raised-button routerLink="/rooms">Rooms</button>
+    <!-- <button mat-raised-button [routerLink]="'/rooms'">Rooms</button>  -->
+</div>

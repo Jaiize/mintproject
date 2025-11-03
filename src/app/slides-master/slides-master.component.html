@@ -1,0 +1,133 @@
+<!-- <div class="slider">
+
+    <div class="leftArrow" (click)="selectPrevious()"><</div>
+    <div class="rightArrow" (click)="selectNext()">></div>
+    <div class="slideholder" id="slideholder">
+        <!-- <div class="slide" [ngStyle]="{'background-image': getCurrentUrl()}"></div> --
+        <img class="slide" id="slide" alt="slide" src="{{Slides[0].url}}">
+        <img class="slide" id="slide1" alt="slide" src="{{Slides[1].url}}">
+        <img class="slide" id="slide2" style="margin-left: 20px;" alt="slide" src="{{Slides[2].url}}">
+        <h3>{{getTitle()}}</h3>
+    </div>
+
+    <div class="dot_container">
+        @for(slide of Slides; track slide; let i = $index){
+            <div class="dot" (click)="getCurrentIndex(i)">.</div>
+        }
+    </div>
+
+</div>  -->
+
+<div class="interact">
+    <div (click)="toLike()">Like<span #liky></span></div>
+    <div (click)="toDislike()">Dislike<span #disliky></span></div>
+</div>
+
+<div class="grade">
+    <div class="inside">
+        Lorem ipsum, dolor sit amet consectetur
+    </div>
+</div>
+
+<div class="trans">Hello World</div>
+
+<!-- <div class="vidClip">
+    <vg-player>
+        <vg-overlay-play></vg-overlay-play>
+        <vg-buffering></vg-buffering>
+        <vg-scrub-bar>
+            <vg-scrub-bar-current-time></vg-scrub-bar-current-time>
+            <vg-scrub-bar-buffering-time></vg-scrub-bar-buffering-time>
+        </vg-scrub-bar>
+        <vg-controls>
+            <vg-play-pause></vg-play-pause>
+            <vg-playback-button></vg-playback-button>    
+            <vg-time-display vgProperty="current" vgFormat="mm:ss"></vg-time-display>    
+            <vg-scrub-bar style="visibility: hidden;"></vg-scrub-bar>
+            <vg-time-display vgProperty="left" vgFormat="mm:ss"></vg-time-display>    
+            <vg-time-display vgProperty="total" vgFormat="mm:ss"></vg-time-display>
+            <vg-track-selector></vg-track-selector>
+            <vg-mute></vg-mute>
+            <vg-volume></vg-volume>
+            <vg-fullscreen></vg-fullscreen>
+        </vg-controls>
+        <video [vgMedia]="$any(media)" #media id="singleVideo" preload="auto" crossorigin="anonymous">
+            <source [src]="vidPath" type="video/mp4">
+            <track kind="subtitles" label="English" src="" srclang="en" default>
+            <track kind="subtitles" label="Espanol" src="" srclang="es">
+        </video>
+    </vg-player>
+</div> -->
+
+<!-- <div>
+    <video #media id="singleVideo" preload="auto" controls>
+        <source [src]="vidPath" type="video/mp4">
+    </video>
+</div> -->
+
+<!-- "\u23F8"  pause-->
+
+<!-- <div>
+    <audio #media preload="auto" controls>
+        <source [src]="audPath" type="audio/mpeg">
+    </audio>
+</div> -->
+
+
+<div>
+    <mat-grid-list cols="3" rowHeight="1:1" class="gridmaster">
+        <mat-grid-tile rowspan="2" class="grid" style="border-top-left-radius: 12px;">1</mat-grid-tile>
+        <mat-grid-tile class="grid">2</mat-grid-tile>
+        <mat-grid-tile class="grid" style="border-start-end-radius: 12px;">3</mat-grid-tile>
+        <mat-grid-tile class="grid" colspan="2">4</mat-grid-tile>
+        <mat-grid-tile class="grid" colspan="3" style="border-end-start-radius: 12px; border-end-end-radius: 12px;">5</mat-grid-tile>
+    </mat-grid-list>
+</div>
+
+{{ Family.value | json }}
+
+
+<form #Family="ngForm" (ngSubmit)="done()">
+    <div>
+        <label>ThemSelf</label>
+        <input aria-label="person" name="Themself" type="text" [(ngModel)]="Themself">
+    </div>
+    <div>
+        <label>Mother</label>
+        <input aria-label="mother" name="Mother" type="text" [(ngModel)]="Mother">
+    </div>
+    <div>
+        <label>Brothers</label>
+        <input aria-label="brothers" name="Brother" type="text" [(ngModel)]="Brothers">
+    </div>
+    <div>
+        <label>Sisters</label>
+        <input aria-label="sisters" name="Sisters" type="text" [(ngModel)]="Sisters">
+    </div>
+    <div>
+        <label>Children</label>
+        <input aria-label="children" name="Children" type="text" [(ngModel)]="Children">
+    </div>
+    <div>
+        <label>Upload</label>
+        <!-- For multiple items selection -->
+        <!-- <input aria-label="pic" name="pic" type="file" id="fileIn" placeholder="Upload image" multiple> -->
+        <input aria-label="pic" name="pic" type="file" id="fileIn" placeholder="Upload image" [hidden]="true">
+        <span>{{fileName}}</span>
+    </div>
+    <div>
+        <button mat-raised-button title="picCheck" type="button" (click)="checkPic()">Click to upload file</button>
+    </div>
+    <div>
+        <button mat-raised-button title="submit_button" type="submit" >Submit</button>
+    </div>
+</form>
+
+
+<div class="border_new" id="see">Lorem ipsum, dolor sit amet consectetur testing new method</div>
+
+<mat-tab-group class="mat_tab">
+    <mat-tab label="First">1 Lorem ipsum, dolor sit amet consectetur adipisicing elit.</mat-tab>
+    <mat-tab label="Second">2 Lorem ipsum, dolor sit amet consectetur adipisicing elit.</mat-tab>
+    <mat-tab label="Third">3 Lorem ipsum, dolor sit amet consectetur adipisicing elit.</mat-tab>
+</mat-tab-group>

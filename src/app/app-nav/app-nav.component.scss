@@ -1,0 +1,49 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 200px;
+}
+
+.sidenav .mat-toolbar {
+  background: inherit;
+}
+
+.mat-toolbar.mat-primary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.mat-toolbar.mat-primary {
+  z-index: 10;
+}
+
+.btn-container {
+  // position: absolute;
+  position: fixed;
+  transform-origin: right bottom;
+  transform: scale(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.btn-container.display {
+  position: fixed;
+  transform: scale(1);
+  right: 2%;
+  bottom: 20px;
+  z-index: 5;
+}
+
+.buttin {
+  background-color: #628fe4;
+  color: #fff;
+  border: none;
+  padding: 7px 8px;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+

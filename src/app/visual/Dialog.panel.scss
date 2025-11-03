@@ -1,0 +1,22 @@
+// ::ng-deep .custom-dialog .mat-mdc-dialog-surface {
+::ng-deep .custom-dialog  .mdc-dialog__surface {
+    background-color: whitesmoke;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+
+mat-dialog-content {
+    border-radius: 5px;
+    background: grey;
+    box-shadow: 0px 0px 5px rgba($color: #000000, $alpha: 0.5);
+}
+
+mat-dialog-content p {
+    padding-top: 20px;
+    color: rgb(34, 32, 32);
+    font-family: 'Trebuchet MS';
+}
+
+// Both work
+// .mat-mdc-dialog-surface .mdc-dialog__surface

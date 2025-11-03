@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Hi {{data.name}}</h2>
+<mat-dialog-content>
+    <p>What's your favorite animal</p>
+    <mat-form-field>
+        <mat-label>Favorite animal</mat-label>
+        <input matInput title="Animal name" [(ngModel)]="animal" [matAutocomplete]="mine" #anima="ngModel" minlength="3">
+        @if(anima.errors?.['minlength']){
+            <mat-error>Animal's name must be more than <strong>Two characters!</strong></mat-error>
+        }
+        <mat-autocomplete #mine="matAutocomplete">
+            @for(display of host | async; track display){
+                <mat-option value="{{display}}">{{display}}</mat-option>
+            }
+        </mat-autocomplete>
+    </mat-form-field>
+    <div *ngFor="let pet of pets">
+        <!-- <mat-form-field *ngIf="anima?.value.length >= '3'"> -->
+        <mat-form-field #anima *ngIf="anima?.value == pet">
+            <mat-label>Pet Breed</mat-label>
+            <input matInput title="Pet breed" [formControl]="pet_Breed">
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button style="margin-bottom: 10px; margin-left: 10px" mat-button (click)="onNoClick()">No Thanks</button>
+    <button style="margin-bottom: 10px" mat-raised-button color="primary" [mat-dialog-close]="animal" cdkFocusInitial>Okay</button>
+</mat-dialog-actions>
+

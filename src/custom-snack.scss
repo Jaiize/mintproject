@@ -1,0 +1,81 @@
+::ng-deep .snacker .mdc-snackbar__surface {
+    display: flex;
+    height: 50px;
+    // background: #323232;
+    // background: rgb(204, 19, 19); // For Danger
+    border-radius: 8px;
+}
+
+::ng-deep ask-custom-snack {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+}
+
+
+
+/*
+.success-snack :host {
+    display: flex;
+    position: absolute;
+    bottom: 10%;
+    background-color: #323232; // Original
+    box-shadow: -1px 5px 5px rgba($color: #000000, $alpha: 0.3);
+    // background-color: rgb(69, 68, 70); // lighter 
+    border-radius: 12px;
+}
+
+.error-snack :host {
+    display: flex;
+    position: absolute;
+    bottom: 10%;
+    background-color: red;
+    box-shadow: -1px 5px 5px rgba($color: #000000, $alpha: 0.3);
+    border-radius: 12px;
+}
+*/
+
+// ::ng-deep .success-snack {
+//     --mdc-snackbar-container-color: black;
+//     display: flex;
+//     padding: 5px;
+// }
+
+// :host { 
+//     display: flex;
+//     position: absolute;
+//     bottom: 10%;
+//     background-color: #323232;
+//     box-shadow: -1px 5px 5px rgba($color: #000000, $alpha: 0.3);
+//     background-color: rgb(69, 68, 70);
+//     border-radius: 12px;
+
+//     // &::before {
+//     //     content: "";
+//     //     margin: 10px;
+//     //     color: white;
+//     //     background-color: red;
+//     //     width: 50px;
+//     //     height: 25px;
+//     //     filter: blur(30px);
+//     // }
+// }
+
+
+.forLabel {
+    color: whitesmoke;
+    width: max-content;
+}
+
+
+
+
+// --mdc-snackbar-container-color: black;
+// --mdc-snackbar-supporting-text-color: blue;
+// --mdc-snackbar-supporting-text-font: Cambria;
+// --mdc-snackbar-supporting-text-line-height: 29px;
+// --mdc-snackbar-supporting-text-size: 18px;
+
+
+// Working container class
+// .mdc-snackbar__surface

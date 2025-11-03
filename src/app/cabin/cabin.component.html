@@ -1,0 +1,78 @@
+<!-- <div [ngStyle]="{'color': this.headerCom.hotelName ? 'purple' : 'red'}">
+  <h1>Welcome to</h1>
+  <ask-header>{{this.headerCom.hotelName}}</ask-header>
+</div>
+
+
+
+
+Number of all our Rooms:
+<div [ngStyle]="{'color': this.Space.totalNumberOfRooms ? 'blue' : 'red'}" [innerText]="this.Space.totalNumberOfRooms"></div>
+
+
+<div [hidden]="hideAvailRooms">
+  <div *ngIf="Space.availableRooms > 1 && roomCount$">
+    <p>
+      Available Rooms: {{this.Space.availableRooms}}
+    </p>
+  
+    
+      <h1>
+        Number of rooms display: {{roomCount$ | async }}
+      </h1>
+  </div>
+</div> -->
+
+<!-- To let the page know where to place children -->
+<router-outlet></router-outlet>
+
+
+
+
+<!-- if space has rooms available display Rooms Available otherwise just display no rooms -->
+<!-- {{Space.availableRooms ? Space.availableRooms : 'No rooms'}} -->
+ <!-- Not sure about this yet it's been a while -->
+<!-- {{Space?.availableRooms?? 'No rooms'}} -->
+
+
+<!-- {{ noSubscription$ | async | json }} -->
+
+{{getError$ | async }}
+
+
+<!-- {{priceFilter | json }} -->
+
+
+<!-- <div *ngIf="pickRoom">
+  {{pickRoom | json}}
+</div> -->
+
+<div>
+  <input class="form-control singleField" type="number" placeholder="Price Filter" [formControl]="priceFilter">
+</div>
+
+
+<!-- <div *ngIf="Space.availableRooms"> -->
+<div *ngIf="hideTable" class="forTable">
+  <ask-room-lister [point]="theList" [title]="theTitle" [Price]="priceFilter.value" (selector)="selectInButton($event)">
+  </ask-room-lister>
+</div>
+
+
+<button class="btn btn-primary togBut" (click)="toggle()">Toggle</button>
+<!-- Toggle to check Available Rooms -->
+
+<button class="btn btn-primary editBut" (click)="editRoom()">Edit Room</button>
+
+<button class="btn btn-primary delBut" (click)="deleteRoom()">Delete Room</button>
+
+<div>
+  <button class="btn btn-danger togBut" (click)="logOut()">Sign out</button>  
+  <!-- <button class="btn btn-danger togBut" (click)="logOutBut()">Sign out</button>   -->
+</div>
+
+
+<!-- <h1>
+  {{totalbyte}} Loaded...
+</h1>
+ -->

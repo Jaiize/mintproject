@@ -1,0 +1,8 @@
+<h3 mat-dialog-title>Are you Sure?</h3>
+<mat-dialog-content>
+    <p>Delete {{roomType}} with Room Number {{roomNo}}</p>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-raised-button color="primary" type="button" title="Close button" (click)="onClick()">No</button>    
+    <button mat-raised-button type="button" title="Delete" color="warn" [mat-dialog-close]="roomId">Yes</button>    
+</mat-dialog-actions>

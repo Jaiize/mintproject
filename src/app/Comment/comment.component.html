@@ -1,0 +1,18 @@
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>PostID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Body</th>
+    </tr>
+
+    <tr *ngFor="let select of comments$ | async">
+        <td>{{select.id}}</td>
+        <td>{{select.postId}}</td>
+        <td>{{select.name}}</td>
+        <td>{{select.email}}</td>
+        <td>{{select.body}}</td>
+    </tr>
+</table>

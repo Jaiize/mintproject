@@ -1,0 +1,141 @@
+// @import 'bootstrap/dist/css/bootstrap.min.css'; // changing the :active action
+
+
+// background: var(--color-black-rgb); // Not tested yet but it's a way of making variable declaration in standard CSS below for SCSS!
+$red: red;
+$primary-btn: #5d48d1;
+$light-red: lighten($red, 10%);
+$for-gradient: linear-gradient(to right, rgb(126, 126, 185), rgb(216, 9, 9), rgb(8, 12, 214));
+$for-B-W-gradient: linear-gradient(to bottom, rgb(248, 248, 250), rgb(99, 99, 104), rgb(17, 17, 17));
+$for-shadow: 0px 1px 3px rgba($color: #171718, $alpha: 0.5);
+
+
+/*@mixin border-radius($radius){
+    border-radius: $radius;
+    -webkit-border-radius: $radius;
+    -moz-border-radius: $radius;
+};*/
+
+
+
+.danger {
+    color: $light-red;
+    margin-left: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: small;
+}
+
+
+.forInput {
+    width: 35%;
+    // border: 1px solid rgb(187, 178, 178);
+    padding: 10px;
+    margin: 5px 10px;
+    font-size: small;
+    font-family: 'Trebuchet MS';
+}
+
+.forLabels {
+    font-family: 'Trebuchet MS';
+    font-size: small;
+    margin-left: 12px;
+    margin-top: 10px;
+}
+
+.loginBut {
+    margin-left: 10px;
+    margin-top: 8px;
+    padding: 7px 20px;
+    border-radius: 4px;
+    box-shadow: $for-shadow;
+    border: none;
+    color: white;
+    background-color: $primary-btn;
+    font-family: 'Trebuchet MS';
+    
+    &:hover {
+        box-shadow: 0px 2px 7px rgba($color: #2e2c2c, $alpha: 1.0);
+        background-color: $primary-btn;
+        border: none;
+    }
+
+    &:active {
+        box-shadow: 0px 0px 4px rgba($color: #181717, $alpha: 2.0);
+    }
+    
+}
+
+.logins {
+    color: rgb(230, 67, 67);
+    margin-left: 15px;
+    margin-top: 10px;
+    font-size: small;
+}
+
+
+
+// input[type=email]{ // Confirmed
+    // margin: 10px;
+// }
+
+@keyframes anime {
+    // from {background: rgb(97, 23, 23)};
+    // to {background: #2b09eb};
+    0% {background: #2b09eb; left: 5px;};
+    25% {background: #f9f8fa; top: 5px};
+    50% {background: #f33405};
+    75% {background: #080808};
+    100% {background: #0ce204};
+}
+
+
+.mdiv {
+    // width: min-content;
+    display: inline-block;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding: 6px 6px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 2px rgba($color: #181717, $alpha: 0.5);
+    border: none;
+    color: white;
+    background-color: #555458;
+}
+
+.updiv {
+    // width: 300px; // For specific width measurement
+    // border-radius: 10px;
+    // background-color: #f1eef8;
+    display: inline-block;
+    padding-bottom: 15px;
+    padding-top: 4px;
+    padding-right: 12px;
+    margin-left: 10px;
+    margin-top: 10px;
+    // background-color: white;
+    box-shadow: 0px 1px 8px rgba($color: #2e2c2c, $alpha: 0.5);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 4px solid #58da54;
+}
+
+.hag {
+    font-size: small;
+    font-family: 'Trebuchet MS';
+    display: contents;
+}
+
+hr {
+    width: 300px;
+    // padding: 0;
+    // margin: 0;
+    // margin: 15px 0 7px 0;
+}
+
+
+
+
+
+
+

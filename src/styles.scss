@@ -1,0 +1,36 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+html,
+body {
+    position: relative;
+    height: 100%;
+    overflow: auto;
+    scroll-behavior: smooth;
+}
+
+.even {
+    background-color: steelblue;
+    color: white;
+}
+
+.odd {
+    background-color: tomato;
+    color: rgb(87, 84, 84);
+}
+
+// Works
+// .success-snack { 
+//     // --mdc-snackbar-container-color: green;
+//     background: #02be6e;
+// }
+
+
+
+// MatsnackBar
+// .mdc-snackbar__surface
+
+
+// MatDialog
+// .mat-mdc-dialog-surface .mdc-dialog__surface
+

@@ -1,0 +1,84 @@
+<!-- {{absorb | json}} -->
+
+<!-- {{roomsForm.errors | json}} -->
+<!-- {{roomsForm.pristine | json}} -->
+<!-- {{roomsForm.dirty | json}} -->
+<!-- {{roomsForm.valid | json}} -->
+<!-- {{roomsForm.invalid | json}} -->
+{{roomsForm.value | json}}
+
+<div *ngIf="successMessage !== ''" class="alert alert-success">
+    {{successMessage}}
+</div>
+
+<form #roomsForm="ngForm" id="master" (ngSubmit)="submit(roomsForm)">
+    <h3 class="caution">When using Edit button, keep in mind that <strong>Room Number</strong> must exist!</h3>
+    <div class="form-group">
+        <label>Room ID:</label>
+        <input class="form-control input" type="number" name="Roomid" placeholder="Input ID to fetch data..."
+        [(ngModel)]="absorb.id" />
+    </div>
+    <div class="form-group">
+        <label>Room Number:</label>
+        <input required class="form-control input" type="text" name="Roomnumber" placeholder="Room Number"
+        [(ngModel)]="absorb.roomNumber" />
+    </div>
+    <div class="form-group">
+        <label>Room Type:</label>
+        <input required class="form-control input" type="text" name="Roomtype" placeholder="Room type"
+        [(ngModel)]="absorb.roomType" />
+    </div>
+    <div class="form-group">
+        <label>Room Amenities:</label>
+        <input #roomAmenities="ngModel" required minlength="10" maxlength="200" class="form-control input" type="text"
+            name="Amenities" placeholder="Amenities" [(ngModel)]="absorb.amenities" />
+    </div>
+    <div class="notif" *ngIf="roomAmenities.errors?.['minlength']">
+        Amenities should be minimum of <strong>10 characters!</strong>
+    </div>
+    <div *ngIf="roomAmenities.dirty && roomAmenities.errors?.['required']" class="notif">
+        Please provide the <strong>Amenities!</strong>
+    </div>
+    <div class="form-group">
+        <label>Room Photo:</label>
+        <input class="form-control input" type="text" name="Photos" placeholder="Photo (Provide link)"
+        [(ngModel)]="absorb.photos" />
+    </div>
+    <div class="form-group">
+        <label>Room Price:</label>
+        <input required class="form-control input" #roomPrice="ngModel" type="number" name="Price" placeholder="Price per night"
+        [(ngModel)]="absorb.price" />
+    </div>
+    <div *ngIf="roomPrice.dirty && roomPrice.errors?.['required']" class="notif">
+        Please put in the <strong>Price!</strong>
+    </div>
+    <div class="form-group">
+        <label>Check-in Time:</label>
+        <input required class="form-control input" #checkIn="ngModel" type="date" name="CheckinTime" placeholder="Check-in Time"
+        [(ngModel)]="absorb.checkinTime" />
+    </div>
+    <div *ngIf="checkIn.dirty && checkIn.errors?.['required']" class="notif">
+        Please input <strong>Check-in time!</strong>
+    </div>
+    <div class="form-group">
+        <label>Check-out Time:</label>
+        <input #checkOut="ngModel" required class="form-control input" type="date" name="CheckoutTime"
+        placeholder="Check-out Time" [(ngModel)]="absorb.checkoutTime" />
+    </div>
+    <div *ngIf="checkOut.dirty && checkOut.errors?.['required']" class="notif">
+        Please input <strong>Check-out time!</strong>
+    </div>
+    <div class="form-group">
+        <label>Room Rating:</label>
+        <input min="1" max="5" class="form-control input" type="number" name="Rating" placeholder="Rating"
+        [(ngModel)]="absorb.rating" />
+    </div>
+    <div *ngif="roomsForm.dirty && roomsForm.invalid" class="notif">Please fill all available fields!</div>
+    <div>
+        <button [disabled]="roomsForm.invalid" class="btn btn-primary addBut" type="submit">Submit</button>
+        <button [disabled]="roomsForm.invalid" type="button" class="btn btn-success addBut" (click)="editRoom(roomsForm)">Edit Room</button>
+        <button type="button" class="btn btn-success addBut" (click)="getRoomBy(roomsForm)">Get Info</button>
+    </div>
+
+</form>
+

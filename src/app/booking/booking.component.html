@@ -1,0 +1,256 @@
+
+{{bookingForm.value | json}}
+{{bookingForm.pristine | json}}
+{{bookingForm.dirty | json}}
+
+<!-- {{bookingForm.get('passport')?.value | json}} -->
+<!-- {{bookingForm.controls['passport'].value | json}} -->
+
+
+
+<div>
+    <button mat-raised-button color="primary" class="btn-btn" (click)="passportAdder()">Add Passport</button>
+    <button mat-raised-button color="warn" class="btn-btn" (click)="passportRemover()"><mat-icon>delete</mat-icon>Remove Passport</button>
+</div>
+
+
+ 
+<form [formGroup]="bookingForm" (ngSubmit)="addBooking()" (reset)="closeForm()" class="for_form">
+
+    <mat-form-field *ngIf="bookingForm.get('passport')" class="example-full-width">
+        <mat-label>Passport</mat-label>
+        <input type="text" matInput formControlName="passport" placeholder="Input passport!">   
+    </mat-form-field>
+
+    <mat-form-field class="example-full-width" appearance="fill">
+        <mat-label>
+            Guest Name 
+            <mat-icon aria-hidden="false">account_circle</mat-icon>
+        </mat-label>
+        <!-- {{bookingForm.get('guestName')?.errors | json }} -->
+        <input type="text" matInput formControlName="guestName" placeholder="Please input your name!">
+        <mat-error *ngIf="bookingForm.get('guestName')?.hasError('minlength')">
+            Guest name must be minimum of <strong>5 characters!</strong>
+        </mat-error>
+    </mat-form-field>
+    
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Guest Email</mat-label>
+        <input type="email" matInput formControlName="guestEmail" placeholder="Provide an Email">
+        <mat-error *ngIf="bookingForm.get('guestEmail')?.hasError('required')">
+            Email is <strong>required!</strong>
+        </mat-error>
+        <!-- Not tested yet! -->
+        @if(bookingForm.get('guestEmail')?.hasError('email')){
+            <mat-error>Please enter a valid email address</mat-error>
+        }
+    </mat-form-field>
+
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Room ID</mat-label>
+        <input type="text" matInput formControlName="roomId" placeholder="Provide a room ID">   
+    </mat-form-field>
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Mobile Number</mat-label>
+        <input type="number" matInput formControlName="mobileNumber" placeholder="Your Mobile Number">   
+    </mat-form-field>
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Booking Price</mat-label>
+        <input type="number" matInput formControlName="bookingAmount" placeholder="Booking Amount">   
+    </mat-form-field>
+
+    <!-- <mat-form-field class="example-full-width">
+        <mat-label>Check-in and Check-out date</mat-label>
+        <mat-date-range-input [rangePicker]="forRange">
+            <input matStartDate formControlName="checkinDate" placeholder="Start">
+            <input matEndDate formControlName="checkoutDate" placeholder="End">
+        </mat-date-range-input>
+        <mat-hint>MM / DD / YYYY - MM / DD / YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="forRange"></mat-datepicker-toggle>
+        <mat-date-range-picker #forRange>
+            <mat-date-range-picker-actions>
+                <button mat-button matDateRangePickerCancel>Cancel</button>
+                <button mat-raised-button color="primary" matDateRangePickerApply>Apply</button>
+            </mat-date-range-picker-actions>
+        </mat-date-range-picker>
+    </mat-form-field> -->
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Check-in date</mat-label>
+        <input title="checkInInstance" matInput [matDatepicker]="checkIn" formControlName="checkinDate">
+        <mat-hint>MM / DD / YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="checkIn"></mat-datepicker-toggle>
+        <mat-datepicker #checkIn>
+            <mat-datepicker-actions>
+                <button mat-button matDatepickerCancel>Cancel</button>
+                <button mat-raised-button color="primary" matDatepickerApply>Apply</button>
+            </mat-datepicker-actions>
+        </mat-datepicker>
+    </mat-form-field>
+    
+    <mat-form-field class="example-full-width">
+        <mat-label>Check-out date</mat-label>
+        <input title="checkOutInstance" matInput [matDatepicker]="checkOut" formControlName="checkoutDate">
+        <mat-hint>MM / DD / YYYY</mat-hint>
+        <mat-datepicker-toggle matIconPrefix [for]="checkOut"></mat-datepicker-toggle>
+        <mat-datepicker #checkOut color="warn">
+            <mat-datepicker-actions>
+                <button mat-button matDatepickerCancel>Cancel</button>
+                <button mat-raised-button color="primary" matDatepickerApply>Apply</button>
+            </mat-datepicker-actions>
+        </mat-datepicker>
+        <div *ngIf="bookingForm.get('checkoutDate')?.dirty && bookingForm.get('checkoutDate')?.hasError('required')" class="alert alert-danger">
+            set your <strong>Date!</strong>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Booking date</mat-label>
+        <input title="bookingInstance" matInput [matDatepicker]="booking" formControlName="bookingDate">
+        <!-- Not tested yet! -->
+        <!-- <mat-datepicker-toggle matDatepickerToggleIcon matIconSuffix [for]="booking"></mat-datepicker-toggle> -->
+        <mat-datepicker-toggle matIconSuffix [for]="booking"></mat-datepicker-toggle>
+        <mat-datepicker #booking>
+            <mat-datepicker-actions>
+                <button mat-button matDatepickerCancel>Cancel</button>
+                <button mat-raised-button color="primary" matDatepickerApply>Apply</button>
+            </mat-datepicker-actions>
+        </mat-datepicker>
+    </mat-form-field>
+
+    <div formGroupName="address">
+        <!-- Don't think the below multi is necessary-->
+        <mat-accordion multi>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Address</mat-panel-title>
+                    <mat-panel-description>Provide address below</mat-panel-description>
+                </mat-expansion-panel-header>
+          
+                <mat-form-field class="example-full-width">
+                    <mat-label>Address Line1</mat-label>
+                    <input type="text" matInput formControlName="addressLine1" placeholder="Provide Line 1 address">
+                    <mat-error *ngIf="bookingForm.get('address.addressLine1')?.hasError('required')">
+                        Address is <strong>required!</strong>
+                    </mat-error>  
+                </mat-form-field>
+            
+                <mat-form-field class="example-full-width">
+                    <mat-label>Address Line2</mat-label>
+                    <input type="text" matInput formControlName="addressLine2" placeholder="Provide Line 2 address">   
+                </mat-form-field>
+
+                <mat-form-field class="example-full-width">
+                    <mat-label>City</mat-label>
+                    <input type="text" matInput formControlName="city" placeholder="Enter your City">
+                    <mat-error *ngIf="bookingForm.get('address.city')?.hasError('required')">
+                        City field is <strong>required!</strong>
+                    </mat-error>  
+                </mat-form-field>
+
+                <mat-form-field class="example-full-width">
+                    <mat-label>State</mat-label>
+                    <input type="text" matInput formControlName="state" placeholder="Enter your State">
+                    <mat-error *ngIf="bookingForm.get('address.state')?.hasError('required')">
+                        State is <strong>required!</strong>
+                    </mat-error>  
+                </mat-form-field>
+
+                <mat-form-field class="example-full-width">
+                    <mat-label>Country</mat-label>
+                    <input type="text" matInput formControlName="country" placeholder="Enter your Country">   
+                </mat-form-field>
+
+                <mat-form-field class="example-full-width">
+                    <mat-label>Zip-Code</mat-label>
+                    <input type="number" matInput formControlName="zipCode" placeholder="Enter your Zip-Code">   
+                </mat-form-field>
+          
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+
+    <div>
+        <button mat-raised-button color="primary" class="btn-btn" (click)="addGuest()">Add Guest</button>
+    </div>
+
+    <div formArrayName="guestsList">
+        <mat-accordion multi>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Guests</mat-panel-title>
+                </mat-expansion-panel-header>
+                <div *ngFor="let vision of theGuests.controls let i = index">
+                    <div [formGroupName]="i">
+                        <mat-form-field class="example-full-width">
+                            <mat-label>Guest Name
+                                <mat-icon aria-hidden="false">account_circle</mat-icon>
+                            </mat-label>
+                            <input type="text" matInput formControlName="_guestName" placeholder="Enter name">
+                            <mat-error *ngIf="bookingForm.get(['guestsList', i, '_guestName'])?.hasError('required')">
+                                Guest name is <strong>required!</strong>
+                            </mat-error>  
+                            <!-- @if(bookingForm.get(['guestsList', i,'_guestName'])?.hasError('required')){
+                                <mat-error>Guest name is <strong>required!</strong></mat-error>
+                            } -->
+                        </mat-form-field>
+        
+                        <mat-form-field class="example-full-width">
+                            <mat-label>Age</mat-label>
+                            <input type="number" matInput formControlName="age" placeholder="Enter age">   
+                        </mat-form-field>
+                    </div>
+                    <div>
+                        <button mat-raised-button color="primary" class="btn-btn" (click)="guestRemover(i)"><mat-icon>delete</mat-icon>Remove Guest</button>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+
+    <div>
+        <mat-checkbox formControlName="tnc">Terms and Conditions</mat-checkbox>
+        <!-- Not tested yet -->
+        <!-- @if(this.bookingForm.get('tnc')?.hasError('requiredTrue')){
+            <mat-error>Check box must be ticked!</mat-error>
+        } -->
+    </div>
+
+    <div>
+        <!-- Just updated the submit-type, not tested yet! -->
+        <button [disabled]="bookingForm.invalid" type="submit" mat-raised-button class="btn-btn" color="primary">Book Room</button>
+        <!-- Just updated the reset-type, not tested yet! -->
+        @if(bookingForm.dirty){
+            <button type="reset" mat-raised-button class="btn-btn" color="warn">Reset form</button>
+        }
+    </div>
+    
+    <!-- <div *ngIf="bookingForm.dirty">
+        <button mat-raised-button color="warn" (click)="closeForm">Reset form and Close</button>
+    </div> -->
+    
+</form>
+
+
+
+
+
+
+<!--
+    bookingStatus: [''],
+    guestCount: [''],
+     -->
+
+
+
+<!-- <mat-hint>Errors appear instantly!</mat-hint>
+        @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+            <mat-error>Please enter a valid email address</mat-error>
+        }
+        @if (emailFormControl.hasError('required')) {
+            <mat-error>Email is <strong>required</strong></mat-error>
+        } -->

@@ -1,0 +1,75 @@
+<h1 style="margin: 10px;">{{this.emplyName}}</h1>
+
+<div style="margin: 10px;">
+    <button type="button" class="btn btn-primary" (click)="sendMsg()">Send Message</button>
+</div>
+
+<!-- {{bigForm.value | json }} -->
+
+<form #bigForm="ngForm" (ngSubmit)="register(bigForm)">
+    <div class="form-group">
+        <label for="Name">Name:</label>
+        <input required class="form-control alignment forInput" name="Name" #cName="ngModel" [(ngModel)]="sign_up.name" #display type="text" placeholder="Name" />
+        <!-- <div class="notif" *ngIf="cName.dirty && cName.hasError('required')"> -->
+        <div class="fName" *ngIf="cName.dirty && cName.errors?.['required']" #disc>
+            <strong>Name</strong> must be provided!
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="Email">Email:</label>
+        <input required class="form-control forInput" name="Email" #cEmail="ngModel" [(ngModel)]="sign_up.email" type="email" placeholder="Email" />
+        <div class="notif" *ngIf="cEmail.dirty && cEmail.errors?.['required']"  >
+            <strong>Email</strong> required!
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Username:</label>
+        <input required class="form-control forInput" name="Username" type="text" #cUser="ngModel" [(ngModel)]="sign_up.username" placeholder="Username" />
+        <div class="notif" *ngIf="cUser.dirty && cUser.errors?.['required']">
+            <strong>Username</strong> is required!
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Password:</label>
+        <input required class="form-control forInput" name="Password" type="password" #cPass="ngModel" [(ngModel)]="sign_up.password" placeholder="Password" />
+        <div class="notif" *ngIf="cPass.dirty && cPass.errors?.['required']">
+            <strong>Password</strong> required!
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Repeat Password:</label>
+        <input required class="form-control forInput" name="Password" type="password" #repeatPass="ngModel" [(ngModel)]="repeatpassword" placeholder="Repeat Password" />
+        <div class="notif" *ngIf="repeatPass.dirty && repeatPass.errors?.['required']">
+            Please repeat your password!
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Age:</label>
+        <input class="form-control forInput" name="Age" type="number" [(ngModel)]="sign_up.age" placeholder="Age (Optional!)" />
+    </div>
+    <div class="form-group">
+        <label>Gender:</label>
+        <input required class="form-control forInput" name="Gender" type="text" #cGend="ngModel" [(ngModel)]="sign_up.gender" placeholder="Gender" />
+        <div class="notif" *ngIf="cGend.dirty && cGend.errors?.['required']">
+            It is required to put in your <strong>Gender!</strong>
+        </div>
+    </div>
+    <div>
+        <button class="btn btn-success reg" [disabled]="bigForm.invalid" name="register_submit_button" type="submit">Register</button>
+    </div>
+
+</form>
+
+<div>
+    @for(show of showCase; track show; let i = $index){
+        <div class="forAll">
+            <div>Room number: {{show.roomNumber}}</div>
+            <div>Room type: {{show.roomType}}</div>
+            <div>Room Amenities: {{show.amenities}}</div>
+            <div>Room Price: {{show.price}}</div>
+            <div>
+                <button type="button" (click)="openDialog(show.id!, show.roomNumber, show.roomType)">Delete Room</button>
+            </div>
+        </div>
+    }
+</div>

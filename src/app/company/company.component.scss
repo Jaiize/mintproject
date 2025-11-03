@@ -1,0 +1,83 @@
+$for-gradient: linear-gradient(to right, rgb(126, 126, 185), rgb(216, 9, 9), rgb(8, 12, 214));
+
+.forAll {
+    margin: 10px;
+    width: 20cm;
+    // border: 2px solid transparent;
+    // border-image: $for-gradient 20 / 10px / round;
+    background-color: #323232;
+}
+
+.forAll div {
+    color: white;
+    margin: 10px;
+}
+
+.forAll div:first-child {
+    padding-top: 10px;
+}
+
+.forAll div button {
+    margin-bottom: 10px;
+}
+
+.forInput {
+    max-width: 45%;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    font-family: 'Trebuchet MS';
+    font-size: small;
+}
+
+label {
+    font-size: small;
+    font-family: 'Trebuchet MS';
+    margin: 0px 0px 5px 15px;
+}
+
+.notif {
+    margin: 0px 0px 5px 15px;
+    padding: 2px;
+    font-size: 0.8rem;
+    font-family: 'Trebuchet MS';
+    color: rgb(234, 46, 46);
+}
+
+.form-group {
+    position: relative;
+}
+
+.fName {
+    position: absolute;
+    height: 30px;
+    top: calc(100% - 8px);
+    margin: 0px 0px 5px 15px;
+    padding: 2px;
+    font-size: 0.8rem;
+    font-family: 'Trebuchet MS';
+    color: rgb(234, 46, 46);
+    opacity: 0;
+    visibility: hidden;
+    transition: all ease-in-out 0.3s;
+}
+
+.alignment {
+    margin-bottom: 25px;
+}
+
+.reg {
+    margin-left: 10px;
+    border-radius: 5px;
+    font-size: small;
+    font-family: 'Trebuchet MS';
+    // color: black;
+
+    &:hover {
+        box-shadow: 0px 2px 7px rgba($color: #2e2c2c, $alpha: 1.0);
+    }
+
+    &:active {
+        box-shadow: 0px 0px 4px rgba($color: #181717, $alpha: 2.0);
+    }
+
+}

@@ -1,0 +1,733 @@
+$red: red;
+$light-red: lighten($red, 10%);
+$primary-btn: #5d48d1;
+$for-shadow: 0px 1px 3px rgba($color: #171718, $alpha: 0.5);
+$for-gradient: linear-gradient(to right, rgb(126, 126, 185), rgb(216, 9, 9), rgb(8, 12, 214));
+$blackGradient: linear-gradient(to right, rgb(12, 12, 13), rgb(40, 60, 35), rgb(102, 102, 109));
+$for-B-W-gradient: linear-gradient(to bottom, rgb(248, 248, 250), rgb(99, 99, 104), rgb(17, 17, 17));
+$Default-background: rgb(252, 251, 251);
+
+
+// ::ng-deep ask-visual {
+// position: relative;
+// display: block !important;
+// height: 100%;
+// overflow: auto;
+// }
+
+// ::ng-deep .mat-drawer-content {
+// background: #323232;
+// color: white;
+// }
+
+.xScroll {
+    overflow: hidden;
+    width: 350px;
+    // background-color: black;
+}
+
+.longer {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 750px;
+    // width: 350px;
+    height: 230px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    gap: 20px;
+    cursor: grab;
+    // background-color: rgb(129, 125, 125);
+    transition: all 0.3s ease-out;
+    // scrollbar-width: thin;
+    // scrollbar-color: grey #ccc;
+    // scroll-snap-type: x mandatory;
+    // scroll-behavior: smooth;
+    
+    div {
+        // flex: auto;
+        padding: 10px;
+        font-family: 'Franklin Gothic Medium';
+        font-size: small;
+        // border: 1px solid rgb(198, 194, 194);
+        border: 1px solid steelblue;
+        max-width: 220px;
+        // min-width: 220px;
+        height: 180px;
+        border-radius: 12px;
+        // scroll-snap-align: start;
+    }
+
+}
+
+// .longer div :last-child {
+//     scroll-snap-align: end;
+// }
+
+.klass {
+    margin: 10px;
+    width: 100px;
+    cursor: pointer;
+}
+
+.seen {
+    height: 0;
+    width: 0;
+    margin: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.seen.show {
+    height: 120px;
+    width: 150px;
+}
+
+a {
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:active {
+        text-decoration: none;
+    }
+}
+
+// Desktop-nav setup
+
+@media screen and (orientation: landscape) {
+
+    .navbar {
+        background: #cec6c6;
+        font-family: 'Trebuchet MS';
+        padding: 0;
+        // background: url('/assets/image/G-wagon.jpg') // Works but photo's width is short and needs to be adjusted;
+    }
+
+
+    .navbar ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        list-style: none;
+        align-items: center;
+    }
+
+    .navbar li {
+        position: relative;
+    }
+
+    .navbar a,
+    .navbar:focus {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0 10px 30px;
+        font-size: small;
+        color: black;
+        // white-space: nowrap; // find what it does
+        transition: 0.3s;
+        // font-family: var(--font-default);
+        // color: rgba(var(--color-default-rgb), 1);
+    }
+
+
+    .navbar .dropdown ul {
+        display: block;
+        position: absolute;
+        left: 18px;
+        top: calc(100% + 30px);
+        margin: 0;
+        padding: 10px 0;
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        background: rgb(184, 179, 179);
+        box-shadow: 0px 0px 30px rgba(64, 64, 65, 0.25);
+        transition: 0.3s;
+        // border-radius: 5px 5px 18px 18px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 18px;
+        border-bottom-left-radius: 18px;
+    }
+
+
+
+    .navbar .dropdown ul li {
+        min-width: 200px;
+    }
+
+
+    .navbar .dropdown ul a {
+        padding: 10px 0px 10px 20px;
+        font-size: 15px;
+        text-transform: none;
+        font-weight: 400;
+    }
+
+    .navbar .dropdown:hover>ul {
+        opacity: 1;
+        top: 100%;
+        visibility: visible;
+    }
+
+    .navbar .dropdown .dropdown ul {
+        top: 0;
+        left: calc(100% - 30px);
+        // left: calc(100% + 30px); // To fade in from right to left then fades out otherwise
+        visibility: hidden;
+        border-radius: 18px;
+    }
+
+    .navbar .dropdown .dropdown:hover>ul {
+        opacity: 1;
+        top: 0;
+        left: 100%;
+        visibility: visible;
+    }
+
+    .navbar .advanced a {
+        padding: 10px 0px;
+        margin-left: 30px;
+    }
+
+    .navbar .advanced:hover>a {
+        border-inline-start: none;
+        border-inline-end: none;
+        border-block-start: none;
+        border-block-end: 3px solid rgb(93, 93, 202);
+    }
+
+    .navbar .advanced ul {
+        background: $blackGradient;
+        display: inline-block;
+        position: absolute;
+        top: calc(100% + 30px);
+        left: -220%;
+        z-index: 99; // Come up top over elements with lesser z-index or float property.
+        visibility: hidden;
+        opacity: 0;
+        padding: 10px 10px 15px 10px;
+        margin: 0;
+        width: 21cm;
+        height: inherit;
+        transition: 0.3s;
+        border-radius: 5px 5px 18px 18px;
+        box-shadow: 1px 5px 25px rgba($color: #000000, $alpha: 0.75);
+    }
+
+    .navbar .advanced:hover>ul {
+        opacity: 1;
+        top: 100%;
+        visibility: visible;
+        cursor: pointer;
+    }
+
+    .navbar .advanced ul .adDiv {
+        float: left;
+        background-color: #413d3d;
+        margin: 15px 15px 10px 10px;
+        border-radius: 12px;
+        padding: 10px 10px;
+        width: 350px;
+        height: 120px;
+        color: white;
+        font-size: smaller;
+
+        &:hover {
+            box-shadow: 0px 0px 20px rgba($color: #c8c3c3, $alpha: 0.30);
+            border: 1px solid rgb(137, 212, 137);
+            transition: 0.4s;
+            // border-top: 2px solid rgb(137, 212, 137);
+        }
+
+    }
+
+    .navbar .advanced ul div img {
+        height: 120px;
+        width: 150px;
+        margin: 15px 10px 10px;
+        border-radius: 12px;
+
+        &:hover {
+            box-shadow: 0px 0px 20px rgba($color: #c8c3c3, $alpha: 0.30);
+            transition: 0.3s;
+        }
+    }
+
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+
+// @media screen and (max-width: 1279px) {
+@media screen and (orientation: portrait) {
+
+    .navbar {
+        padding: 0;
+        z-index: 9997;
+    }
+
+    .navbar ul {
+        display: none;
+        position: absolute;
+        inset: 55px 15px 15px 15px;
+        padding: 10px 0;
+        margin: 0;
+        border-radius: 10px;
+        background-color: rgb(184, 179, 179);
+        overflow-y: auto;
+        transition: 0.3s;
+        z-index: 9998;
+    }
+
+    .navbar a,
+    .navbar a:focus {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        font-family: var(--font-primary);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+        white-space: nowrap;
+        transition: 0.3s;
+    }
+
+
+    .navbar .dropdown ul,
+    .navbar .dropdown .dropdown ul {
+        position: static;
+        display: none;
+        z-index: 99;
+        padding: 10px 0;
+        margin: 10px 20px;
+        background: var(--color-white);
+        transition: all 0.5s ease-in-out;
+        box-shadow: 0px 0px 30px rgba(var(--color-black-rgb), 0.1);
+    }
+
+    .navbar .dropdown>.dropdown-active,
+    .navbar .dropdown .dropdown>.dropdown-active {
+        display: block;
+    }
+
+    .navbar:active,
+    .dropdown ul {
+        display: block;
+    }
+
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Toggeable / Dynamic tabs
+
+.container {
+    margin: 10px;
+    width: 50%;
+}
+
+.container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+    display: flex;
+}
+
+.container li {
+    margin: 0;
+    color: black;
+    padding: 10px 15px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+
+    &:focus {
+        border: 1px solid rgb(207, 198, 198);
+        outline: none;
+        border-bottom: none;
+        border-radius: 5px 5px 0px 0px;
+    }
+}
+
+
+@keyframes tabs {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.container div div {
+    animation: tabs 0.4s ease-in-out 0s;
+    display: inline-block;
+    padding: 20px 15px;
+    margin: 0;
+    width: 650px;
+    height: inherit;
+    border: none;
+    color: #000000;
+}
+
+
+.purpose {
+    margin: 10px 15px;
+    width: max-content;
+    cursor: pointer;
+}
+
+.purpose div {
+    position: absolute;
+    height: 0;
+    width: 0;
+    font-size: 0;
+    // transform-origin: -35px top;
+    transform-origin: left top;
+    transition: all 0.1s ease-in-out;
+}
+
+.purpose div.optshow {
+    cursor: pointer;
+    position: absolute;
+    width: max-content;
+    height: auto;
+    font-size: small;
+    padding: 7px 13px;
+    z-index: 5;
+    background-color: #323232;
+    border-radius: 5px;
+    transform: scale(1.2);
+    
+}
+
+.purpose div li:hover {
+    color: steelblue;
+}
+
+.purpose ul,
+li {
+    list-style: none;
+    color: whitesmoke;
+    padding: 0;
+    margin: 0;
+}
+
+.purpose li {
+    font-size: smaller;
+}
+
+.picker {
+    display: flex;
+    margin-top: 10px;
+    height: inherit;
+    width: max-content;
+    gap: 15px;
+}
+
+
+.grade {
+    background: $for-gradient;
+    width: max-content;
+    margin-left: 15px;
+    margin-top: 15px;
+    margin-inline-end: 15px;
+    padding: 2px;
+    border-radius: 5px;
+
+    &:hover {
+        box-shadow: 1px 1px 3px rgba($color: #000000, $alpha: 1.0);
+    }
+
+    &:active {
+        box-shadow: none;
+    }
+}
+
+.grade button {
+    padding: 10px;
+    color: black;
+    border: none;
+    border-radius: 3px;
+    background-color: white;
+    font-family: 'Trebuchet MS';
+}
+
+
+.mat_sel_top {
+    margin-left: 12px;
+    margin-top: 10px;
+    float: left;
+}
+
+.mat_sel {
+    z-index: 0; // coming up top mat_toolbar
+    margin-left: 12px;
+    margin-top: 10px;
+}
+
+.made_mat {
+    position: relative;
+    margin-left: 10px;
+}
+
+.made_mat input {
+    width: 280px;
+    height: 48px;
+    padding: 10px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    border: 1px solid #c0c0c0;
+    background-color: rgb(252, 251, 251);
+}
+
+.label {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.label .text {
+    cursor: auto;
+    color: #c0c0c0;
+    transition: all 0.15s ease-out;
+}
+
+.made_mat input,
+.label .text {
+    font-family: 'Segoe UI';
+    font-size: 16px;
+}
+
+.made_mat input:focus {
+    outline: none;
+    border: 2px solid blue;
+}
+
+.made_mat input:focus+.label .text {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 12px;
+    color: blue;
+    background-color: rgb(252, 251, 251);
+    transform: translateY(-150%);
+}
+
+// :not(input[value='']) + .label .text {
+//     padding-left: 4px;
+//     padding-right: 4px;
+//     font-size: 12px;
+//     color: blue;
+//     background-color: rgb(252, 251, 251);
+//     transform: translateY(-150%);
+// }
+
+// :not(input[value='']) + .made_mat input {
+//     outline: none;
+//     border: 2px solid blue;
+// }
+
+
+.mat_btn_toggle {
+    display: flex;
+    margin-right: 10px;
+}
+
+.mat_btn_toggle h3 {
+    margin-left: 15px;
+}
+
+section h3 {
+    padding-left: 20px;
+}
+
+.dragOver {
+    height: 50px;
+    width: 10%;
+    margin: 10px;
+}
+
+.dragImage img {
+    position: relative;
+    cursor: move;
+    height: 100px;
+    width: 100px;
+    margin: 10px 10px 15px 15px;
+}
+
+
+.forpics {
+    position: relative;
+    margin: 15px;
+    border-radius: 15px;
+    background-color: #dae4e4;
+    width: 38%;
+    height: 645px;
+}
+
+
+.forpics img {
+    position: absolute;
+    left: 12px;
+    top: 6%;
+    width: 500px;
+    height: 600px;
+    // width: 1080px;
+    // height: 1347px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border-bottom: 4px solid rgb(37, 37, 210);
+    box-shadow: $for-shadow;
+}
+
+.forpics h3 {
+    position: absolute;
+    left: 2%;
+    top: 1%;
+    font-size: small;
+}
+
+
+.title {
+    position: absolute;
+    bottom: 2%;
+    left: 32%;
+    color: black;
+    font-family: 'Trebuchet MS';
+    text-shadow: 0px 0px 3px rgba($color: #292727, $alpha: 1.0);
+    font-size: 1rem;
+    // font-size: medium;
+}
+
+.forpics .meet {
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    left: 4%;
+    height: 50px;
+    width: 80px;
+    background: $for-gradient;
+    border-radius: 8px;
+    box-shadow: 0px 0px 12px rgba($color: #000000, $alpha: 0.75);
+}
+
+
+.mainman {
+    margin-top: 10px;
+    margin-left: 15px;
+    display: flex;
+}
+
+.first {
+    // position: relative; // To be ontop
+    padding-left: 10px;
+    padding-top: 5px;
+    font-family: 'Trebuchet MS';
+    background: $for-gradient;
+    border-radius: 8px;
+    width: 10cm;
+    height: 50px;
+}
+
+.second {
+    margin-left: -15px;
+    padding-left: 20px;
+    border-radius: 12px 8px 8px 12px;
+    font-family: 'Trebuchet MS';
+    background-color: #bfbec4;
+    width: 5cm;
+    height: 50px;
+}
+
+.second h4 {
+    font-size: 0.8rem;
+    margin-left: -10px;
+    padding-top: 3px;
+}
+
+.animalPick h4 {
+    margin: 10px 10px;
+}
+
+mat-button-toggle-group {
+    border-radius: 20px;
+    margin-left: 10px;
+}
+
+mat-slide-toggle {
+    margin-left: 8px;
+    margin-top: 10px;
+}
+
+mat-slider {
+    margin-top: 10px;
+    margin-left: 15px;
+    width: 220px;
+}
+
+.card {
+    background: none;
+    border: none;
+    width: 500px;
+    margin: 10px;
+}
+
+mat-card {
+    max-width: 500px;
+    height: inherit;
+    border-radius: 15px;
+    background-color: #c1baba;
+}
+
+mat-card-actions button {
+    margin-right: 15px;
+}
+
+mat-card-footer {
+    margin: 10px 10px;
+}
+
+mat-card-content {
+    margin: 10px;
+    padding: 0px 8px;
+}
+
+
+// .cover {
+// background: url();
+// background-size: cover;
+// }
+
+// mine design input
+/* 
+.newInput{
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    height: 40px;
+    width: 35%;
+    padding-left: 10px;
+    margin-left: 10px;
+    border-inline-start: none;
+    border-inline-end: none;
+    border-block-start: none;
+    border-block-end-color: blue;
+    background-color: #d3caca;
+
+    &:focus {
+        outline: none;
+        // outline: 5px solid;
+        // outline-color: rgba($color: blue, $alpha: 0.25);
+    }
+   
+}
+*/

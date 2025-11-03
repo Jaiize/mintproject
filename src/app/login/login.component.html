@@ -1,0 +1,61 @@
+<!-- {{ tagInstance.model | json}} -->
+
+<form #loginForm="ngForm">
+    <div class="form-group">
+        <label class="forLabels">Username:</label>
+        <input #emailInstance="ngModel" required askEmailvalidator askHover="white" class="form-control forInput" matTooltip="Username or Email!" 
+            matTooltipPosition="above" matTooltipShowDelay="2000"
+            type="email" name="Name/Email" placeholder="Username" [(ngModel)]="email" />
+        <div *ngIf="emailInstance.dirty && emailInstance.invalid" class="logins">
+            Please input a valid <strong>email</strong> or <strong>Username</strong>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="forLabels">Password:</label>
+        <input #passInstance="ngModel" required askHover="white" class="form-control forInput" type="password" 
+            matTooltip="Your password!" matTooltipPosition="above" matTooltipShowDelay="2000"
+            name="Password" placeholder="Enter your password" [(ngModel)]="password"/>
+        <div *ngIf="passInstance.dirty && passInstance.errors?.['required']" class="logins">
+            <strong>Password</strong> required
+        </div>
+        <!-- class="alert alert-danger" -->
+    </div>
+
+    <div class="form-group">
+        <label class="forLabels">Tags:</label>
+        <!-- <input #tagInstance="ngModel" required class="newInput" type="text" name="tags" -->
+        <input #tagInstance="ngModel" required askHover="white" class="form-control forInput" type="text" name="tags"
+            placeholder="Enter your tags" [(ngModel)]="tags" />
+        <div *ngIf="tagInstance.dirty && tagInstance.errors?.['required']" class="danger">
+            <strong>Tags</strong> are required each tag is to be seperated by a comma ","
+        </div>
+    </div>
+
+    <div class="form-group">
+        <button class="btn btn-primary loginBut" type="button" (click)="loginButton()">Login</button>
+        <!-- <button class="btn btn-primary loginBut" type="button" (click)="loginBut()">Login</button> -->
+    </div>
+
+    <div class="form-group">
+        <button class="btn btn-primary loginBut" type="button" (click)="display()">Display</button>
+    </div>
+
+    <hr [hidden]="tog">
+
+    <div [hidden]="tog" class="updiv">
+        <div *ngFor="let tags of disTags" class="mdiv">
+            <h4 class="hag">{{tags}}</h4>
+        </div>
+    </div>
+    <br>
+
+    
+</form>
+
+
+
+
+
+
+
